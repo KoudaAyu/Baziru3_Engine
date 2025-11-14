@@ -10,7 +10,7 @@
 #include <array>
 #include <chrono>
 
-#include "externals/DirectXTex/DirectXTex.h"
+#include "DirectXTex.h"
 
 
 #include"WindowsAPI.h"
@@ -217,9 +217,17 @@ public:
 
 	MSG& GetMsg() { return msg; }
 
+
+	static const uint32_t GetKMaXSRVCount()
+	{
+		return kMacSRVCount;
+	}
+
+
 	// 新規追加: SRV用CPU/GPUディスクリプタハンドル取得
 	D3D12_CPU_DESCRIPTOR_HANDLE GetSRVHandleCPU(uint32_t index);
 	D3D12_GPU_DESCRIPTOR_HANDLE GetSRVHandleGPU(uint32_t index);
+
 
 private:
 	HRESULT hr;
@@ -268,5 +276,10 @@ private:
 
 	WindowAPI* windowAPI = nullptr;
 
+
+	//最大SRV数(Texture枚数)
+	static const uint32_t kMacSRVCount = 512;
+
 	std::chrono::steady_clock::time_point refrence_;
+
 };
